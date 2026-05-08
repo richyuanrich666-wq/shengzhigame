@@ -1,0 +1,18 @@
+{
+  "version": "0.1",
+  "_comment": "MVP NPC 配置。color 为头像底色，sigil 为 2 字签名。",
+  "characters": {
+    "narrator":  { "display": "—",       "color": "transparent", "sigil": "" },
+    "陈姐":      { "display": "陈姐",    "color": "#6B5B95",     "sigil": "陈姐" },
+    "李姐":      { "display": "李姐",    "color": "#8B6F9A",     "sigil": "李姐" },
+    "王总监":    { "display": "王志强",  "color": "#3D6E9C",     "sigil": "王总" },
+    "赵总":      { "display": "赵建国",  "color": "#C99A3F",     "sigil": "赵总" },
+    "HR 林雪":   { "display": "林雪",    "color": "#5B8C68",     "sigil": "林雪" },
+    "张工":      { "display": "张磊",    "color": "#4A6685",     "sigil": "张工" },
+    "老吴":      { "display": "吴德海",  "color": "#7A6B5B",     "sigil": "老吴" },
+    "小郑":      { "display": "郑然",    "color": "#9C6B3D",     "sigil": "小郑" },
+    "小林":      { "display": "林小溪",  "color": "#6B9C8C",     "sigil": "小林" },
+    "老周":      { "display": "周国华",  "color": "#5B5B5B",     "sigil": "老周" },
+    "张总":      { "display": "张明远",  "color": "#9C5B5B",     "sigil": "张总" }
+  }
+}

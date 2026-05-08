@@ -1,0 +1,529 @@
+{
+  "version": "0.1",
+  "industry": "internet",
+  "_comment": "MVP 事件库：互联网公司管培生路线，L1-L3 共 15 事件。所有 effects 单次幅度 [-15, +15]。speaker=narrator 为旁白。",
+  "events": [
+    {
+      "id": "L1_001",
+      "level": 1,
+      "tier": "common",
+      "weight": 10,
+      "title": "新人第一周：被推过来的 PPT",
+      "scene": "open_office",
+      "dialogue": [
+        { "speaker": "narrator", "text": "入职第三天，你还在熟悉工位。隔壁的李姐转过椅子。" },
+        { "speaker": "李姐", "text": "新来的，王总十点要看的那份产品周报，你帮我整理一下哈。" },
+        { "speaker": "narrator", "text": "你打开她传过来的文件——这本来是她负责的活，截止时间还有四十分钟。" }
+      ],
+      "choices": [
+        {
+          "text": "默默做完，先把人缘攒上",
+          "effects": { "performance": 5, "team": 5, "leadership": 0, "morality": 0 },
+          "outcome_text": "李姐冲你竖了大拇指。但下午又有两个人把活推到了你工位上。",
+          "tags_add": ["老好人"]
+        },
+        {
+          "text": "做完了，但顺手在署名处加了你的名字",
+          "effects": { "performance": 10, "team": -8, "leadership": 3, "morality": -3 },
+          "outcome_text": "王总在会上点了你的名。李姐低头喝水，再没看过你。",
+          "tags_add": ["雄心勃勃"]
+        },
+        {
+          "text": "礼貌拒绝：'我手上还有培训任务'",
+          "effects": { "performance": -3, "team": -5, "leadership": 5, "morality": 5 },
+          "outcome_text": "李姐愣了一下，转身去找别人了。茶水间从此对你冷了几度。",
+          "tags_add": ["有原则"]
+        }
+      ]
+    },
+    {
+      "id": "L1_002",
+      "level": 1,
+      "tier": "common",
+      "weight": 10,
+      "title": "凌晨两点的群消息",
+      "scene": "home_late_night",
+      "dialogue": [
+        { "speaker": "narrator", "text": "凌晨一点四十，你刚洗完澡。工作群弹出 @全员。" },
+        { "speaker": "张工", "text": "线上出了个紧急 bug，需要明天早会前对齐。能上线的同学吱一声。" },
+        { "speaker": "narrator", "text": "你看了眼日历——明天是你妹妹的生日，你答应过六点准时下班的。" }
+      ],
+      "choices": [
+        {
+          "text": "立刻打开电脑响应：'我在'",
+          "effects": { "performance": 12, "team": 8, "leadership": 2, "morality": -3 },
+          "outcome_text": "你和张工搞到四点半。第二天他在所有人面前说'多亏新来的'。妹妹的蛋糕你没赶上。",
+          "tags_add": ["拼命三郎"]
+        },
+        {
+          "text": "假装睡着了，第二天再看",
+          "effects": { "performance": -5, "team": -8, "leadership": 0, "morality": 0 },
+          "outcome_text": "早会上张工没点你的名，但目光在你身上停了两秒。",
+          "tags_add": []
+        },
+        {
+          "text": "回一句'我帮看下日志，深度修复明早处理'",
+          "effects": { "performance": 5, "team": 3, "leadership": 5, "morality": 2 },
+          "outcome_text": "你花了二十分钟定位到大概范围，发了截图就睡了。张工第二天笑着说：'昨晚就你脑子还在线。'",
+          "tags_add": ["有原则"]
+        }
+      ]
+    },
+    {
+      "id": "L1_003",
+      "level": 1,
+      "tier": "common",
+      "weight": 8,
+      "title": "上司的'小忙'",
+      "scene": "meeting_room_small",
+      "dialogue": [
+        { "speaker": "narrator", "text": "周五下午，直属领导陈姐把你叫进小会议室，反手关上了门。" },
+        { "speaker": "陈姐", "text": "下周一汇报的数据，留存那一栏……你帮我把 18% 改成 22% 吧。就一行。" },
+        { "speaker": "陈姐", "text": "都是为了团队，你懂的。这个项目年终奖大家都指望着。" }
+      ],
+      "choices": [
+        {
+          "text": "改了。这点小事不算什么",
+          "effects": { "performance": 8, "team": 6, "leadership": 0, "morality": -12 },
+          "outcome_text": "周一汇报顺利通过。陈姐拍着你肩膀说'以后跟着我'。这件事像一颗钉子，钉进了你身上。",
+          "tags_add": ["污点在身"]
+        },
+        {
+          "text": "委婉拒绝：'万一被审计抽查到不好交代'",
+          "effects": { "performance": -5, "team": -3, "leadership": 5, "morality": 8 },
+          "outcome_text": "陈姐沉默了几秒，说'行，我自己来'。她之后给你分的活，明显轻了一档。",
+          "tags_add": ["有原则"]
+        },
+        {
+          "text": "改一个折中数字 20%，并备注'优化后口径'",
+          "effects": { "performance": 5, "team": 3, "leadership": 5, "morality": -5 },
+          "outcome_text": "陈姐皱了下眉，但没多说。备注挡了一道，但你心里清楚那是什么。",
+          "tags_add": ["八面玲珑"]
+        }
+      ]
+    },
+    {
+      "id": "L1_004",
+      "level": 1,
+      "tier": "common",
+      "weight": 7,
+      "title": "茶水间的'阵营'",
+      "scene": "pantry",
+      "dialogue": [
+        { "speaker": "narrator", "text": "茶水间，只有你和资深产品经理老周。" },
+        { "speaker": "老周", "text": "你看那个新来的总监王志强，整天搞 OKR 那一套花里胡哨的。" },
+        { "speaker": "老周", "text": "我们这帮老人都看不上他。你刚来不知道，记住一句——别去他那个组。" }
+      ],
+      "choices": [
+        {
+          "text": "附和：'听说他确实挺爱搞形式主义的'",
+          "effects": { "performance": 0, "team": 5, "leadership": -3, "morality": -3 },
+          "outcome_text": "老周点点头，把你拉进了一个小群。群里全是抱怨。",
+          "tags_add": ["老员工帮"]
+        },
+        {
+          "text": "笑笑：'我刚来，还不太了解'",
+          "effects": { "performance": 0, "team": 2, "leadership": 3, "morality": 3 },
+          "outcome_text": "老周说了句'你滑头啊'，话题就过了。",
+          "tags_add": ["八面玲珑"]
+        },
+        {
+          "text": "认真回：'我倒挺想了解王总监的方法论'",
+          "effects": { "performance": 3, "team": -8, "leadership": 8, "morality": 2 },
+          "outcome_text": "老周的脸僵了一下，'哦'了一声走了。三天后王总监主动加了你微信。",
+          "tags_add": ["王总监派"]
+        }
+      ]
+    },
+    {
+      "id": "L1_005",
+      "level": 1,
+      "tier": "key",
+      "weight": 0,
+      "title": "管培生答辩：你的第一个项目",
+      "scene": "auditorium",
+      "_note": "L1 必出关键事件，建议放在 L1 任期末回合作为升职评估前奏",
+      "dialogue": [
+        { "speaker": "narrator", "text": "管培生半年答辩。你需要在所有高管面前讲一个'你做过的事'。" },
+        { "speaker": "narrator", "text": "可你这半年其实并没有独立负责过什么——大都是协助工作。" },
+        { "speaker": "陈姐", "text": "（私聊）就讲那个用户调研项目，反正没人记得到底是谁主导的。" }
+      ],
+      "choices": [
+        {
+          "text": "讲那个用户调研项目，把'协助'说成'主导'",
+          "effects": { "performance": 12, "team": -3, "leadership": 5, "morality": -8 },
+          "outcome_text": "答辩拿了 A。但当时一起做调研的小伙伴，看你的眼神变了。",
+          "tags_add": ["雄心勃勃", "污点在身"]
+        },
+        {
+          "text": "如实讲'我半年学到了什么'，不夸大",
+          "effects": { "performance": -3, "team": 8, "leadership": 8, "morality": 10 },
+          "outcome_text": "评分只有 B+，但王总监在台下记了笔记。散场时他过来说：'你比那些 A 实在。'",
+          "tags_add": ["有原则", "王总监派"]
+        },
+        {
+          "text": "讲一个你帮同事补救过的小危机",
+          "effects": { "performance": 5, "team": 10, "leadership": 5, "morality": 5 },
+          "outcome_text": "评分 A-。被你提到的那个同事在群里发了一句'谢了兄弟'。",
+          "tags_add": ["老好人"]
+        }
+      ]
+    },
+
+    {
+      "id": "L2_001",
+      "level": 2,
+      "tier": "common",
+      "weight": 10,
+      "title": "绩效面谈：你必须给一个 C",
+      "scene": "office_glass_room",
+      "dialogue": [
+        { "speaker": "narrator", "text": "你刚带上小组三个月，第一次半年绩效。HR 政策：每个组必须有一个 C。" },
+        { "speaker": "narrator", "text": "三个组员里——小林产出最稳但低调，老吴资历老但今年明显划水，新来的小郑刚来两个月还没出活。" },
+        { "speaker": "narrator", "text": "你必须选一个挂 C，他/她会失去年终奖一半，且明年涨薪冻结。" }
+      ],
+      "choices": [
+        {
+          "text": "给老吴 C，他确实今年没拿出东西",
+          "effects": { "performance": 5, "team": -8, "leadership": 8, "morality": 3 },
+          "outcome_text": "老吴拍桌子走人，没辞职但开始消极怠工。组里其他人安静了几周。",
+          "tags_add": ["铁腕"]
+        },
+        {
+          "text": "给新人小郑 C，'反正他还没建立预期'",
+          "effects": { "performance": 3, "team": -5, "leadership": -3, "morality": -8 },
+          "outcome_text": "小郑两周后递了辞呈。HR 跟你聊：'你这人才保留指标会扣分。'",
+          "tags_add": ["背锅侠"]
+        },
+        {
+          "text": "去跟 HR 申请：'我们组没人该挂 C，把名额匀给隔壁组'",
+          "effects": { "performance": -8, "team": 12, "leadership": 5, "morality": 8 },
+          "outcome_text": "HR 说'再说吧'，最后不了了之——但你的组员私下知道你扛了。",
+          "tags_add": ["有原则"]
+        }
+      ]
+    },
+    {
+      "id": "L2_002",
+      "level": 2,
+      "tier": "common",
+      "weight": 9,
+      "title": "新人想法 vs 老人经验",
+      "scene": "team_meeting",
+      "dialogue": [
+        { "speaker": "narrator", "text": "周会，讨论下季度功能优先级。" },
+        { "speaker": "小郑", "text": "我建议做 AI 助手功能，用户调研显示需求很强。" },
+        { "speaker": "老吴", "text": "AI 这种概念性的东西做起来周期长还容易翻车，我们还是稳住基本盘吧。" },
+        { "speaker": "narrator", "text": "两边都看着你。你需要拍板。" }
+      ],
+      "choices": [
+        {
+          "text": "支持小郑：'调研数据在这，干'",
+          "effects": { "performance": 8, "team": -5, "leadership": 8, "morality": 0 },
+          "outcome_text": "项目启动。老吴摆烂躺平了一个月，但功能上线后数据真的不错。",
+          "tags_add": ["雄心勃勃"]
+        },
+        {
+          "text": "支持老吴：'稳住基本盘最重要'",
+          "effects": { "performance": -3, "team": 5, "leadership": -3, "morality": 0 },
+          "outcome_text": "团队气氛和谐。但季度回顾时，王总监问了一句：'你们组有什么新东西吗？'",
+          "tags_add": ["保守"]
+        },
+        {
+          "text": "拆出 20% 资源做 AI 探索，80% 守住基本盘",
+          "effects": { "performance": 5, "team": 8, "leadership": 5, "morality": 0 },
+          "outcome_text": "两边都消停了。但拆得太碎，AI 探索做得有点慢。",
+          "tags_add": ["八面玲珑"]
+        }
+      ]
+    },
+    {
+      "id": "L2_003",
+      "level": 2,
+      "tier": "crisis",
+      "weight": 5,
+      "requires": { "morality": [0, 60] },
+      "title": "数据周报，差一点就达标",
+      "scene": "office_late_night",
+      "dialogue": [
+        { "speaker": "narrator", "text": "周日深夜。你在家。明天的周报数据：DAU 增长 8.7%。承诺过的目标是 10%。" },
+        { "speaker": "narrator", "text": "你打开后台。如果把上周末某个'异常波峰'重新算进来，DAU 增长就是 10.2%。" },
+        { "speaker": "narrator", "text": "那个波峰是脏数据。但没人会查。" }
+      ],
+      "choices": [
+        {
+          "text": "算进去。10.2% 就是 10.2%",
+          "effects_random": [
+            {
+              "weight": 65,
+              "effects": { "performance": 15, "team": 0, "leadership": 0, "morality": -12 },
+              "outcome_text": "周一汇报满堂红。你松了一口气。但脏数据像水印，你删不掉。"
+            },
+            {
+              "weight": 35,
+              "effects": { "performance": -10, "team": -10, "leadership": -5, "morality": -15 },
+              "outcome_text": "数据组的实习生对了一遍口径，发现了波峰异常。你被叫去小黑屋谈话。"
+            }
+          ],
+          "tags_add": ["污点在身"]
+        },
+        {
+          "text": "8.7% 就是 8.7%。汇报时主动说原因",
+          "effects": { "performance": -5, "team": 5, "leadership": 8, "morality": 12 },
+          "outcome_text": "王总监听完皱了下眉，但说：'数据没掺水比 10% 重要。' 你回到工位时，手心还有汗。",
+          "tags_add": ["有原则"]
+        },
+        {
+          "text": "找隔壁组借一个'联合活动'数据，把 8.7% 抬到 9.5%",
+          "effects": { "performance": 8, "team": 3, "leadership": 3, "morality": -5 },
+          "outcome_text": "口径站得住脚。但隔壁组组长之后管你要了'人情'，你欠他一个。",
+          "tags_add": ["八面玲珑"]
+        }
+      ]
+    },
+    {
+      "id": "L2_004",
+      "level": 2,
+      "tier": "common",
+      "weight": 8,
+      "title": "小郑要离职",
+      "scene": "meeting_room_small",
+      "dialogue": [
+        { "speaker": "narrator", "text": "小郑发来私聊：'哥，能聊五分钟吗。'" },
+        { "speaker": "小郑", "text": "我拿到了字节的 offer，base 涨 40%。但说实话，我本来不想走的……" },
+        { "speaker": "小郑", "text": "你愿意为我去争取一下逆向调薪吗？" }
+      ],
+      "choices": [
+        {
+          "text": "去找 HR 死磕，必须留住他",
+          "effects": { "performance": 8, "team": 12, "leadership": 5, "morality": 5 },
+          "outcome_text": "你跟 HR 总监谈了四十分钟，争到了 25% 加薪。小郑留下了。但 HR 把你贴了'要价高'的标签。",
+          "tags_add": ["护犊子"]
+        },
+        {
+          "text": "祝福他：'好机会就去吧，未来再合作'",
+          "effects": { "performance": -8, "team": -3, "leadership": 5, "morality": 8 },
+          "outcome_text": "小郑离开时给了你一个长拥抱。组里的人开始私下关心：'下一个走的会不会是我？'",
+          "tags_add": ["佛系"]
+        },
+        {
+          "text": "暗示他：'再等三个月，下次晋升你能上'",
+          "effects": { "performance": 5, "team": 3, "leadership": 0, "morality": -8 },
+          "outcome_text": "小郑半信半疑地留了下来。三个月后晋升通道没你想象中那么松。他不太信你了。",
+          "tags_add": ["污点在身"]
+        }
+      ]
+    },
+    {
+      "id": "L2_005",
+      "level": 2,
+      "tier": "key",
+      "weight": 0,
+      "title": "你被叫上跨级汇报",
+      "scene": "exec_meeting_room",
+      "_note": "L2 关键事件，触发升职评估前的最后一战",
+      "dialogue": [
+        { "speaker": "narrator", "text": "陈姐请假，明天的产品季度评审，你被赶鸭子上架代她去。" },
+        { "speaker": "narrator", "text": "评审会的核心议题：你们组主导的'AI 助手'项目，有人提议砍掉。" },
+        { "speaker": "narrator", "text": "决策权在 CEO 赵总。你有十五分钟陈述。" }
+      ],
+      "choices": [
+        {
+          "text": "硬刚：把数据、逻辑、未来空间全摆出来，针锋相对",
+          "effects": { "performance": 12, "team": 8, "leadership": 12, "morality": 5 },
+          "outcome_text": "赵总没立刻表态，会后发消息给你：'有点意思，下次直接来找我。' 项目保住了。",
+          "tags_add": ["王总监派", "雄心勃勃"]
+        },
+        {
+          "text": "稳住：承认问题，承诺改进，给三个月观察期",
+          "effects": { "performance": 5, "team": 5, "leadership": 5, "morality": 3 },
+          "outcome_text": "项目得到三个月缓冲。陈姐回来后笑你：'你比我还会演。'",
+          "tags_add": ["八面玲珑"]
+        },
+        {
+          "text": "甩锅：'这其实是陈姐的判断，我执行的'",
+          "effects": { "performance": 0, "team": -15, "leadership": -8, "morality": -10 },
+          "outcome_text": "项目被砍。陈姐回来后，组员私下有人把你那句话告诉了她。",
+          "tags_add": ["背锅侠", "污点在身"]
+        }
+      ]
+    },
+
+    {
+      "id": "L3_001",
+      "level": 3,
+      "tier": "common",
+      "weight": 10,
+      "title": "Q4 裁员，名单上有老吴",
+      "scene": "exec_meeting_room",
+      "dialogue": [
+        { "speaker": "narrator", "text": "经济下行季，HR 给了你 15% 的部门裁员名额。" },
+        { "speaker": "narrator", "text": "数据看，老吴产出最低；但他刚买房，老婆怀孕。他是你 L1 时给过 C 的人。" },
+        { "speaker": "HR 林雪", "text": "你想保他可以，但你得换两个人下去。" }
+      ],
+      "choices": [
+        {
+          "text": "保老吴。挑两个产出更低、家里负担更小的换",
+          "effects": { "performance": 5, "team": 8, "leadership": 0, "morality": -3 },
+          "outcome_text": "老吴留了。被你换下去的两人之一在群里发了'感谢公司'然后消失。你睡不太着。",
+          "tags_add": ["护犊子"]
+        },
+        {
+          "text": "不保。按数据来，老吴在名单里",
+          "effects": { "performance": 8, "team": -10, "leadership": 8, "morality": 0 },
+          "outcome_text": "老吴最后那天没和你打招呼。组里气氛肉眼可见地凉了一段时间。",
+          "tags_add": ["铁腕"]
+        },
+        {
+          "text": "去找 HR 林雪争取整体名额减半",
+          "effects": { "performance": -8, "team": 12, "leadership": 8, "morality": 12 },
+          "outcome_text": "你跟林雪谈了两轮，名额降到 9%。代价是你 Q1 的预算被砍了一截。组里活下来的人记得这件事。",
+          "tags_add": ["有原则"]
+        }
+      ]
+    },
+    {
+      "id": "L3_002",
+      "level": 3,
+      "tier": "crisis",
+      "weight": 6,
+      "title": "用户隐私的边界",
+      "scene": "exec_meeting_room",
+      "dialogue": [
+        { "speaker": "narrator", "text": "增长部门拿出方案：把用户的私聊关键词作为推荐信号，预计能提升点击率 18%。" },
+        { "speaker": "narrator", "text": "用户协议里的措辞模糊地'允许'，法务说'灰色但不算违法'。" },
+        { "speaker": "narrator", "text": "决策权在你这一层。CEO 让各部门自查。" }
+      ],
+      "choices": [
+        {
+          "text": "上线。点击率太诱人了",
+          "effects_random": [
+            {
+              "weight": 50,
+              "effects": { "performance": 15, "team": 0, "leadership": 5, "morality": -15 },
+              "outcome_text": "数据飞涨，你那个季度拿了最高奖。但有什么东西从你身上少了一块。"
+            },
+            {
+              "weight": 50,
+              "effects": { "performance": -15, "team": -10, "leadership": -10, "morality": -15 },
+              "outcome_text": "三个月后媒体爆出隐私争议。你在赵总办公室坐了两个小时。"
+            }
+          ],
+          "tags_add": ["污点在身"]
+        },
+        {
+          "text": "毙掉。用户隐私是底线",
+          "effects": { "performance": -10, "team": 5, "leadership": 12, "morality": 15 },
+          "outcome_text": "增长部门骂你迂腐，但赵总半年后单独找你聊了一次：'有些人没你这根弦。'",
+          "tags_add": ["有原则"]
+        },
+        {
+          "text": "改方案：只用脱敏聚合数据，效果打折但合规",
+          "effects": { "performance": 5, "team": 8, "leadership": 10, "morality": 8 },
+          "outcome_text": "提升从 18% 降到 6%。但没人能在你身上抓到把柄。",
+          "tags_add": ["八面玲珑"]
+        }
+      ]
+    },
+    {
+      "id": "L3_003",
+      "level": 3,
+      "tier": "common",
+      "weight": 9,
+      "title": "预算战：跨部门撕",
+      "scene": "exec_meeting_room",
+      "dialogue": [
+        { "speaker": "narrator", "text": "明年的预算池就这么大。你和市场部张总都要这个 800 万。" },
+        { "speaker": "narrator", "text": "财务总监冷冷地说：'你们俩自己谈，谈不拢我按各 400 切。'" },
+        { "speaker": "张总", "text": "（私下找你）兄弟，这次让我，下次我让你。" }
+      ],
+      "choices": [
+        {
+          "text": "硬抢，把数据和 ROI 摆到桌上",
+          "effects": { "performance": 12, "team": 5, "leadership": 8, "morality": -3 },
+          "outcome_text": "你拿到了 700 万。张总脸上笑着，会后从不约你打球。",
+          "tags_add": ["铁腕", "雄心勃勃"]
+        },
+        {
+          "text": "答应张总让一次，记下人情",
+          "effects": { "performance": -5, "team": 0, "leadership": 3, "morality": 5 },
+          "outcome_text": "你拿到了 300 万。张总半年后没还人情就跳槽走了。",
+          "tags_add": ["佛系"]
+        },
+        {
+          "text": "联手财务，提一个新口径把蛋糕做大",
+          "effects": { "performance": 8, "team": 5, "leadership": 12, "morality": 5 },
+          "outcome_text": "你说服了 CFO 把研发储备金动一部分出来。两边各拿到 600 万。张总从此真心叫你一声哥。",
+          "tags_add": ["王总监派"]
+        }
+      ]
+    },
+    {
+      "id": "L3_004",
+      "level": 3,
+      "tier": "common",
+      "weight": 8,
+      "title": "下属捅了大篓子",
+      "scene": "office_late_night",
+      "dialogue": [
+        { "speaker": "narrator", "text": "你的下属经理小郑在产品上线时漏了一个开关，导致部分用户付了双份钱。" },
+        { "speaker": "narrator", "text": "财务损失 60 万。CEO 明天九点要听汇报。" },
+        { "speaker": "小郑", "text": "（红着眼）哥，对不起，我没检查到那一行。我自己去说吧。" }
+      ],
+      "choices": [
+        {
+          "text": "你去汇报，把责任揽下来",
+          "effects": { "performance": -8, "team": 15, "leadership": 10, "morality": 10 },
+          "outcome_text": "你被赵总骂了二十分钟。但小郑从那以后变成你最死心塌地的人。",
+          "tags_add": ["护犊子"]
+        },
+        {
+          "text": "让小郑自己去，你陪同",
+          "effects": { "performance": 5, "team": 0, "leadership": 5, "morality": 3 },
+          "outcome_text": "小郑被罚了三个月奖金。他没怪你，但下次出问题他不会先告诉你了。",
+          "tags_add": []
+        },
+        {
+          "text": "汇报时把锅甩给上线流程，不点名",
+          "effects": { "performance": 8, "team": -5, "leadership": -3, "morality": -10 },
+          "outcome_text": "事情过去了。小郑没说什么，但群里小郑给你发的消息变少了。",
+          "tags_add": ["污点在身"]
+        }
+      ]
+    },
+    {
+      "id": "L3_005",
+      "level": 3,
+      "tier": "key",
+      "weight": 0,
+      "title": "总监级提名：王总监 vs 赵总",
+      "scene": "exec_meeting_room",
+      "_note": "L3 通关关键事件——决定结局走向的最后一道选择",
+      "dialogue": [
+        { "speaker": "narrator", "text": "你被同时提名为下一任总监候选。WTM——王总监和赵总私下都找过你。" },
+        { "speaker": "王总监", "text": "我提拔你，但你得在董事会上支持我对赵总那个'激进上市'方案投反对票。" },
+        { "speaker": "赵总", "text": "听话的人有的是。但我看上的是你的判断力。怎么投都行。" }
+      ],
+      "choices": [
+        {
+          "text": "支持王总监投反对票",
+          "effects": { "performance": 8, "team": 10, "leadership": 12, "morality": 8 },
+          "outcome_text": "上市方案被推迟。王总监把你写进了核心团队名单。赵总没说什么——但他记得。",
+          "tags_add": ["王总监派"]
+        },
+        {
+          "text": "支持赵总投赞成票",
+          "effects": { "performance": 15, "team": -5, "leadership": 8, "morality": -8 },
+          "outcome_text": "方案过了。赵总当晚就批了你的总监任命。王总监三个月后从公司离开。",
+          "tags_add": ["雄心勃勃", "污点在身"]
+        },
+        {
+          "text": "弃权，并在会上说出你真正的判断（独立第三种意见）",
+          "effects": { "performance": 5, "team": 12, "leadership": 15, "morality": 15 },
+          "outcome_text": "你提的折中方案让全场安静了三秒。赵总笑了一下：'这小子有种。'王总监看你的眼神，也有点不一样了。",
+          "tags_add": ["有原则"]
+        }
+      ]
+    }
+  ]
+}

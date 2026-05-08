@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="description" content="升职记 — 一个管培生的职场抉择模拟">
+  <title>升职记</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/base.css">
+  <link rel="stylesheet" href="./styles/layout.css">
+  <link rel="stylesheet" href="./styles/components.css">
+  <link rel="stylesheet" href="./styles/animations.css">
+</head>
+<body>
+  <main id="app">
+
+    <!-- ============ View: 开局选角 ============ -->
+    <section id="view-start" class="view view--start is-active" aria-labelledby="game-title">
+      <div class="hero">
+        <h1 id="game-title" class="hero__title">升职记</h1>
+        <div class="hero__rule" aria-hidden="true"></div>
+        <p class="hero__subtitle">一个管培生的职场抉择模拟</p>
+      </div>
+
+      <div class="card-stack" role="group" aria-label="选择行业">
+        <h2 class="card-stack__heading">选择你的行业</h2>
+
+        <button class="industry-card industry-card--available" data-industry="internet" type="button">
+          <span class="industry-card__icon" aria-hidden="true">🌐</span>
+          <span class="industry-card__body">
+            <span class="industry-card__title">互联网科技</span>
+            <span class="industry-card__hint">快节奏 · OKR · 数据驱动</span>
+          </span>
+        </button>
+
+        <button class="industry-card industry-card--locked" type="button" disabled>
+          <span class="industry-card__icon" aria-hidden="true">🏭</span>
+          <span class="industry-card__body">
+            <span class="industry-card__title">传统制造业</span>
+            <span class="industry-card__hint">Coming Soon</span>
+          </span>
+        </button>
+
+        <button class="industry-card industry-card--locked" type="button" disabled>
+          <span class="industry-card__icon" aria-hidden="true">💼</span>
+          <span class="industry-card__body">
+            <span class="industry-card__title">通用职场</span>
+            <span class="industry-card__hint">Coming Soon</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="start-actions">
+        <button id="btn-continue" class="text-link is-hidden" type="button">继续读档</button>
+        <button id="btn-start" class="text-link" type="button">重新开始</button>
+      </div>
+
+      <div class="save-manager" id="save-manager">
+        <details class="save-manager__toggle">
+          <summary class="save-manager__summary">💾 存档管理</summary>
+          <div class="save-manager__body">
+            <div class="save-slots" id="save-slots"></div>
+            <div class="save-manager__actions">
+              <button class="btn btn--ghost" id="btn-export" type="button">📤 导出存档</button>
+              <button class="btn btn--ghost" id="btn-import" type="button">📥 导入存档</button>
+              <input type="file" id="import-file" accept=".json" hidden>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ View: 事件场景（Phase 6 接管）============ -->
+    <section id="view-event" class="view view--event" hidden>
+      <header class="status-bar" aria-label="状态栏">
+        <div class="status-bar__head">
+          <span class="status-bar__level">L<span data-bind="level">1</span> · <span data-bind="title">管培生</span></span>
+          <span class="status-bar__turn">第 <span data-bind="turn">0</span> / <span data-bind="turn-max">5</span> 回合</span>
+          <button class="status-bar__menu" id="btn-menu" type="button" aria-label="菜单">⚙</button>
+          <div class="menu-popup" id="menu-popup" hidden>
+            <button class="menu-popup__item" id="menu-restart" type="button">🔄 重新开始</button>
+            <button class="menu-popup__item" id="menu-home" type="button">🏠 返回主页</button>
+            <hr class="menu-popup__sep">
+            <div class="menu-popup__about">升职记 v0.2<br>一个管培生的职场抉择模拟</div>
+          </div>
+        </div>
+        <div class="status-bar__attrs">
+          <div class="attr attr--performance">
+            <span class="attr__icon" aria-hidden="true">🎯</span>
+            <span class="attr__name">业绩</span>
+            <span class="attr__bar" data-bar="performance"></span>
+            <span class="attr__value" data-bind="performance">30</span>
+          </div>
+          <div class="attr attr--team">
+            <span class="attr__icon" aria-hidden="true">👥</span>
+            <span class="attr__name">团队</span>
+            <span class="attr__bar" data-bar="team"></span>
+            <span class="attr__value" data-bind="team">30</span>
+          </div>
+          <div class="attr attr--leadership">
+            <span class="attr__icon" aria-hidden="true">🧠</span>
+            <span class="attr__name">领导力</span>
+            <span class="attr__bar" data-bar="leadership"></span>
+            <span class="attr__value" data-bind="leadership">20</span>
+          </div>
+          <div class="attr attr--morality">
+            <span class="attr__icon" aria-hidden="true">⚖</span>
+            <span class="attr__name">道德</span>
+            <span class="attr__bar" data-bar="morality"></span>
+            <span class="attr__value" data-bind="morality">50</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="scene" aria-live="polite">
+        <div class="scene__avatars">
+          <div class="avatar avatar--left" data-slot="left" hidden></div>
+          <div class="avatar avatar--right" data-slot="right" hidden></div>
+        </div>
+
+        <div class="dialogue" id="dialogue">
+          <div class="dialogue__speaker" data-bind="speaker">—</div>
+          <div class="dialogue__text" data-bind="dialogue">（事件加载中…）</div>
+          <button class="dialogue__advance" type="button" hidden>▼ 继续</button>
+        </div>
+
+        <div class="choices" id="choices" hidden></div>
+      </div>
+    </section>
+
+    <!-- ============ View: 升职过渡 ============ -->
+    <section id="view-transition" class="view view--transition" hidden>
+      <div class="transition-card">
+        <div class="transition-card__icon" aria-hidden="true">⬆</div>
+        <p class="transition-card__label">升 职</p>
+        <h2 class="transition-card__title" data-bind="transition-title">—</h2>
+        <p class="transition-card__narration" data-bind="transition-narration"></p>
+        <button class="btn btn--primary transition-card__btn" id="btn-transition-next" type="button">继续前行</button>
+      </div>
+    </section>
+
+    <!-- ============ View: 任期评估（Phase 7 接管）============ -->
+    <section id="view-review" class="view view--review" hidden>
+      <div class="review-card">
+        <h2 class="review-card__title">任期评估</h2>
+        <div class="review-card__body" id="review-body"></div>
+        <button class="btn btn--primary" id="btn-review-next" type="button">继续</button>
+        <button class="btn btn--ghost" id="btn-jump-ship" type="button" hidden>跳槽离开</button>
+      </div>
+    </section>
+
+    <!-- ============ View: 结局（Phase 7 接管）============ -->
+    <section id="view-ending" class="view view--ending" hidden>
+      <div class="ending-card">
+        <p class="ending-card__label">结 局</p>
+        <h2 class="ending-card__title" data-bind="ending-title">—</h2>
+        <div class="ending-card__narration" data-bind="ending-narration"></div>
+        <hr class="ending-card__rule">
+        <p class="ending-card__epilogue" data-bind="ending-epilogue"></p>
+        <div class="ending-card__trace" id="ending-trace"></div>
+        <div class="ending-card__actions">
+          <button class="btn btn--primary" id="btn-restart" type="button">再来一次</button>
+          <button class="btn btn--ghost" id="btn-share" type="button">分享你的故事</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
